@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/MyChatBot/">
+    <Project Path="MyChatBot/MyChatBot.csproj" />
+  </Folder>
   <Folder Name="/MyToDoList/" />
   <Folder Name="/MyToDoList/1. Core/">
     <Project Path="MyToDoList/Core/MyToDoList.Core.Domain.Abstractions/MyToDoList.Core.Domain.Abstractions.csproj" />
