@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using MyToDoList.Application.Abstractions;
 using MyToDoList.Application.Business.Decorators;
@@ -31,6 +32,13 @@ public static class ServiceCollectionExtensions
         {
             // The real handler, resolvable only by its concrete type...
             services.AddScoped(implementation);
+
+            // Handlers that don't use the database skip the transaction.
+            if (implementation.GetCustomAttribute<NonTransactionalAttribute>() is not null)
+            {
+                services.AddScoped(service, sp => sp.GetRequiredService(implementation));
+                continue;
+            }
 
             // ...wrapped in a transactional decorator, which is what consumers get for the interface.
             var decoratorDefinition = service.GetGenericTypeDefinition() == typeof(ICommandHandler<>)
