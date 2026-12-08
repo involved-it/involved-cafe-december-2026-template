@@ -5,6 +5,7 @@ using MyToDoList.Application.Business;
 using MyToDoList.Infrastructure.EFC;
 using MyToDoList.Presentation.BlazorServer.Components;
 using MyToDoList.Presentation.BlazorServer.Security;
+using MyToDoList.Presentation.BlazorServer.State;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,9 @@ builder.Services.AddPersistenceServices(builder.Configuration);
 
 // Who is signed in, per circuit (browser tab).
 builder.Services.AddScoped<CurrentUser>();
+
+// Lets the chatbot tell the pages that the to-do list may have changed, per circuit.
+builder.Services.AddScoped<ToDoListEvents>();
 
 // Lets the use-case scopes created by the dispatcher reach the circuit's CurrentUser.
 builder.Services.AddSingleton<CircuitServicesAccessor>();
